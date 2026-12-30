@@ -1,31 +1,31 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
-export default function useData() {
+const useData = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("/data.json")
-      .then(res => {
-        if (!res.ok) throw new Error("Ошибка при загрузке данных");
-        return res.json();
-      })
-      .then(json => {
-        // Преобразуем координаты и добавим короткое описание
-        const processed = json
-          .filter(item => item.latitude != null && item.longitude != null)
-          .map(item => ({
-            ...item,
-            lat: Number(item.latitude),
-            lng: Number(item.longitude),
-            shortDescription: item.description?.slice(0, 50) + (item.description?.length > 50 ? "..." : "")
-          }));
-        setData(processed);
-      })
-      .catch(err => setError(err))
-      .finally(() => setLoading(false));
+    const getData = async () => {
+      try {
+        setLoading(true);
+        const response = await axios.get(
+          "http://localhost:4200/report/get_data",
+        );
+        // console.log("data:", response.data.data);
+        setData(response.data.data);
+      } catch (err) {
+        setError(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getData();
   }, []);
 
   return { data, loading, error };
-}
+};
+
+export default useData;

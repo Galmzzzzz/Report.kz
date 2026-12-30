@@ -1,7 +1,7 @@
 import { Table, Select, Input, Space, Modal } from "antd";
 import { useMemo, useState } from "react";
 
-export const TableList = ({ data }) => {
+export const TableList = ({ data = [] }) => {
   const [statusFilter, setStatusFilter] = useState(null);
   const [search, setSearch] = useState("");
   const [selectedItem, setSelectedItem] = useState(null);
@@ -10,8 +10,8 @@ export const TableList = ({ data }) => {
     return data.filter((item) => {
       const byStatus = statusFilter ? item.status === statusFilter : true;
       const bySearch =
-        item.category.toLowerCase().includes(search.toLowerCase()) ||
-        item.address.toLowerCase().includes(search.toLowerCase());
+        item.category?.toLowerCase().includes(search.toLowerCase()) ||
+        item.address?.toLowerCase().includes(search.toLowerCase());
       return byStatus && bySearch;
     });
   }, [data, statusFilter, search]);
@@ -26,7 +26,6 @@ export const TableList = ({ data }) => {
 
   return (
     <>
-
       <Space style={{ marginBottom: 16 }} wrap>
         <Select
           allowClear
@@ -57,7 +56,6 @@ export const TableList = ({ data }) => {
         })}
       />
 
-      
       <Modal
         open={!!selectedItem}
         onCancel={() => setSelectedItem(null)}
@@ -66,10 +64,18 @@ export const TableList = ({ data }) => {
       >
         {selectedItem && (
           <>
-            <p><b>Категория:</b> {selectedItem.category}</p>
-            <p><b>Адрес:</b> {selectedItem.address}</p>
-            <p><b>Статус:</b> {selectedItem.status}</p>
-            <p><b>Описание:</b> {selectedItem.description}</p>
+            <p>
+              <b>Категория:</b> {selectedItem.category}
+            </p>
+            <p>
+              <b>Адрес:</b> {selectedItem.address}
+            </p>
+            <p>
+              <b>Статус:</b> {selectedItem.status}
+            </p>
+            <p>
+              <b>Описание:</b> {selectedItem.description}
+            </p>
           </>
         )}
       </Modal>
